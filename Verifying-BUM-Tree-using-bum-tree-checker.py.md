@@ -16,4 +16,7 @@ Identify the relevant VM and the interface with L2 BUM traffic connectivity issu
 
 `python bum-tree-checker.py -n <domain_name>:<project_name>:<network_name>:<subnet_name> -c cc-0.ctlplane cc-1.ctlplane cc-2.ctlplane`
 
-and usually <network_name> = <subnet_name>
+and usually `<network_name>` = `<subnet_name>`
+
+
+P.S.: the code is being kept under bum-tree branch
