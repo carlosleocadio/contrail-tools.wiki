@@ -1,22 +1,51 @@
-1. Execute `vif-report.py` on the Compute node with L2 reachability issues.
-
-The output will show multiple tables. 
-
-The first table shows all VRF IDs and the correspondent description. The description field is needed as an argument for bum-tree-checker.py.
-
-The second table shows all Virtual Machines hosted on the Compute node and their details.
-
-Then, for each Qemu Domain (VM), a separate table is present, showing the VIF and VRF IDs for all interfaces attached to the domain. The VIF and VRF numbers details are being retrieved from vRouter Agent.
-
-Identify the relevant VM and the interface with L2 BUM traffic connectivity issues, and get the VRF Name in the format `<domain_name>:<project_name>:<network_name>:<subnet_name>` from the first table shown.
+# bum-tree-checker.py - Usage Information
 
 
-2. On the Undercloud VM, and after setting the environment variables to enable Openstack API access `source overcloudrc`, execute `bum-tree-checker.py` providing the arguments 
+### Usage instructions
 
+```bash
+(overcloud) [lab stack@undercloud:~]$ python bum-tree-checker.py -h
+usage: bum-tree-checker.py [-h] (-n NETID | -a) -c CONTROLLERS [CONTROLLERS ...] [-d]
 
-`python bum-tree-checker.py -n <domain_name>:<project_name>:<network_name>:<subnet_name> -c cc-0.ctlplane cc-1.ctlplane cc-2.ctlplane`
+bum-tree-checker.py: script to check BUM tree graph connectivity
 
-and usually `<network_name>` = `<subnet_name>`
+optional arguments:
+  -h, --help            show this help message and exit
+  -n NETID, --netid NETID
+                        Virtual Network Object UUID
+  -a, --all             Check all VN objects
+  -c CONTROLLERS [CONTROLLERS ...], --controllers CONTROLLERS [CONTROLLERS ...]
+                        List of Contrail Controller addresses
+  -d, --debug           Enable debug logging
+```
 
+### Invocation example
 
-P.S.: the code is being kept under bum-tree branch
+```bash
+python bum-tree-checker.py -c contrail-controller-0.ctlplane contrail-controller-1.ctlplane contrail-controller-2.ctlplane -n c08ce540-b58f-454e-9699-fe53844b1d0d
+```
+
+### Output example
+
+```bash
+(...)
+INFO Are C (Controllers) and V (vRouter) graphs isomorphic (?) -> True
+INFO Graph C is strongly connected
+INFO Graph V is strongly connected
+INFO OK BUM tree for Network: c08ce540-b58f-454e-9699-fe53844b1d0d
+INFO ### END ###
+INFO Total Networks detected 1
+Total Networks verified 1
+Total broken BUM trees detected 0
+Networks with broken BUM tree []
+```
+
+| Log Message | Explanation |
+|-------------|-------------|
+|INFO OK BUM tree for Network | BUM tree on vRouters is matching BUM tree on Controllers - no issue detected|
+|INFO NOK BUM tree for Network | BUM tree on vRouters participating on the VRF is NOT matching BUM tree on Controllers - issue detected |
+|ERROR Unable to construct VRF name - Skipping | To query Controllers, we need to create the vrf_name string. That is being done by fetching network and project name for a given Network ID. Some networks won't have a project name specified, or network name, which will render us unable to build the vrd_name string.|
+|ERROR Unable to create connections matrix from Controllers - Skipping | For a given network present on Openstack, if no ports are attached to it, there won't be any BUM tree constructed on Contrail Controllers - we will still query the controllers to confirm that is the case. This error will also be raised in case something goes wrong while parsing the ERMVPN.0 output from controllers.|
+|ERROR There are no ports on Network - Skipping | For a given Network IU, code fetches all ACTIVE ports available on openstack. If there are no ports, then it is irrelevant to check BUM tree consistency.|
+|ERROR Mismatch between number of VIFs found and Total of Port Objects - Skipping |	After fetching all ACTIVE ports for a given network ID, code queries binding_host (vrouter agent) introspect ItfReq entpoint. This is used to get Vif number for a given Port UUID, which is needed to query routing table. The total number of ports detected on Openstack need to match the Vifs detected from agent introspects - if not, this error is raised|
+
