@@ -1,9 +1,25 @@
-# bum-tree-checker.py - Usage Information
+### Introduction
+
+`bum-tree-checker.py` checks Broadcast, Unknown-unicast and Multicast (BUM) tree graph connectivity by comparing the data structure formed/present on Contrail Controllers (3 instances) with the L2 forwarding tables programmed on all vRouters participating on a given VRF (Virtual Network).
+
+In Contrail environments, BUM traffic is forwarded according to a tree data structure calculated and propagated by Controller nodes. 
+
+In some corner cases, such data structure is propagated but bridge tables on vRouters are not updated accordingly, leading to isolation of some VRF participants and consequently inability to forward BUM traffic accross the Virtual Network. One symptom of such problematic scenario is the inability of one or more Virtual Machines (VMs) attached to a given Virtual Network (VN) to perform ARP resolution.
+
+Network and Port objects information is retrieved from Openstack. Prior to execution, user must ensure Openstack API is reachable by setting environment variables needed for authorization. On TripleO environments that is accoplished by running `$ source overcloudrc`.
+
+
+For a given Network ID [`-n/--netid` argument] script's execution goes according to the following logic:
+1. BUM tree structure from Controllers introspect is retrieved. That information will be used to populate Graph C (NetworkX DiGraph object).
+2. Port objects belonging to the Network are extracted from Openstack API
+3. For each Port object, `binding_host` attribute is collected. The `binding_host` is the Compute node (vRouter) where the Port object (Virtual Machine Interface - VMI) is present.
+4. An SSH session is established with each `binding_host` and bridge table information for the relevant VRF extracted using vRouter CLI utilities (rt/nh). This information is used to create Graph V.
+5. Graph C and V isomorphism is verified and any differences (missing edges) reported.
 
 
 ### Usage instructions
 
-```bash
+```
 (overcloud) [lab stack@undercloud:~]$ python bum-tree-checker.py -h
 usage: bum-tree-checker.py [-h] (-n NETID | -a) -c CONTROLLERS [CONTROLLERS ...] [-d]
 
@@ -22,12 +38,12 @@ optional arguments:
 ### Invocation example
 
 ```bash
-python bum-tree-checker.py -c contrail-controller-0.ctlplane contrail-controller-1.ctlplane contrail-controller-2.ctlplane -n c08ce540-b58f-454e-9699-fe53844b1d0d
+$ python bum-tree-checker.py -c contrail-controller-0.ctlplane contrail-controller-1.ctlplane contrail-controller-2.ctlplane -n c08ce540-b58f-454e-9699-fe53844b1d0d
 ```
 
 ### Output example
 
-```bash
+```
 (...)
 INFO Are C (Controllers) and V (vRouter) graphs isomorphic (?) -> True
 INFO Graph C is strongly connected
