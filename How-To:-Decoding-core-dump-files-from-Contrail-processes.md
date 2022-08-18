@@ -26,8 +26,7 @@ Now try logging into the machine, with:   "ssh 'root@10.85.60.28'"
 and check to make sure that only the key(s) you wanted were added.
 ```
 
-
-Now, we can run the playbook that will install the packages.
+[install-packages-ubuntu.yaml](https://github.com/carlosleocadio/contrail-tools/blob/main/gdb-box/install-packages-ubuntu.yaml) playbook is present in the repository, and will automatically install all the required packages in the target environment.
 
 ```
 cleocadio@cleocadio-mbp gdb-box % ansible-playbook -i hosts.ini install-packages-ubuntu.yaml 
