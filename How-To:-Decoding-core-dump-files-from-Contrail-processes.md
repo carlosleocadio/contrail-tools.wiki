@@ -237,7 +237,7 @@ gdb takes two positional arguments. The first is the stripped binary and the sec
 
 
 
-### 6. Checking core dump backtrace _gdb_
+### 7. Checking core dump backtrace _gdb_
 
 The core dump file is now open and it can explored using the gdb terminal. Usually, as a first step, we verify the backtrace by running 'bt' command, as it will show the call trace that was being executed when the program crashed.
 
