@@ -28,6 +28,20 @@ Now try logging into the machine, with:   "ssh 'root@10.85.60.28'"
 and check to make sure that only the key(s) you wanted were added.
 ```
 
+Confirm ansible is able to reach the target VM - gdb-box - using the ping module.
+
+```
+cleocadio@cleocadio-mbp gdb-box % ansible -m ping -i hosts.ini gdb-box                       
+gdb-box | SUCCESS => {
+    "ansible_facts": {
+        "discovered_interpreter_python": "/usr/bin/python3"
+    },
+    "changed": false,
+    "ping": "pong"
+}
+```
+
+
 [install-packages-ubuntu.yaml](https://github.com/carlosleocadio/contrail-tools/blob/main/gdb-box/install-packages-ubuntu.yaml) playbook is present in the repository, and will automatically install all the required packages in the target environment.
 
 ```
