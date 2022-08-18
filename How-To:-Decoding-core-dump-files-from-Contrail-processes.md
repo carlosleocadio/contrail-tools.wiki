@@ -229,11 +229,16 @@ total 1.1G
 With the .debug file in the correct location `/usr/bin/` we can finally execute gdb and open the core dump file.
 
 
-gdb takes two positional arguments. The first is the stripped binary and the second is the core dump file.
+gdb takes two positional arguments. 
+`$ gdb /usr/bin/<unstripped_binary> <core_dump_file>`
 
 
 `(vrouter-agent)[root@a86937dd1acc /tmp]$ gdb /usr/bin/contrail-vrouter-agent core.contrail-vroute.831843.ltnnc01node102.1652345632`
 
+Since we have placed the unstripped binary in `/usr/bin/` folder, `gdb` will automatically detect and load it, as shown by the following message that is presented when gdb starts.
+
+`Reading symbols from /usr/bin/contrail-vrouter-agent...Reading symbols from /usr/bin/contrail-vrouter-agent.debug...done.
+done.`
 
 
 ### 7. Checking core dump backtrace _gdb_
