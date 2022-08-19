@@ -160,16 +160,18 @@ Invoking the method `print_trace_buffer_list()` will print the names of all avai
 
 #### 3.2 Saving a specific trace buffer by name
 
-Run `print_trace_buffer(buf_name)` to dump a specific trace buffer called `buf_name`. [This method looks to be broken. Need to investigate].
+Run `print_trace_buffer(buf_name)` to dump a specific trace buffer called `buf_name`. In the example below 'Flow' trace buffer content is being extracted, which will result in a single file named 'Flow' being generated.
+
+`python print_trace_buffer("Flow")`
 
 
 #### 3.3 Saving sandesh traces
 
-The execution of the following method will extract all available sandesh traces from the core dump, generating an archive with all files in the current directory.
+The execution of the following method will extract all available sandesh traces from the core dump, generating an archive containing all files (one file for each buffer) in the current directory.
 
 `(gdb) python print_all_trace_buffers()`
 
-Resulting in the folder named `AllTraceBuffers_2022-08-19 08:47:40.763934` with the content shown below. Each file name matches the corresponding trace buffer name.
+`AllTraceBuffers_2022-08-19 08:47:40.763934` is the output from above method and its content is shown below.
 
 
 ```
