@@ -14,6 +14,8 @@ Possible drop reasons and their explanations
 
 * VP_DROP_FLOW_QUEUE_LIMIT_EXCEEDED
 
+when more than 3 packets are received for a flow that is not yet established
+
 * VP_DROP_FLOW_NO_MEMORY
 
 * VP_DROP_FLOW_INVALID_PROTOCOL
@@ -22,11 +24,17 @@ Possible drop reasons and their explanations
 
 * VP_DROP_FLOW_ACTION_DROP
 
+Consequence of Security Groups
+
 * VP_DROP_FLOW_ACTION_INVALID
 
 * VP_DROP_FLOW_UNUSABLE
 
+when hold limit is reached
+
 * VP_DROP_FLOW_TABLE_FULL
+
+when flow table is full
 
 * VP_DROP_INTERFACE_TX_DISCARD
 
