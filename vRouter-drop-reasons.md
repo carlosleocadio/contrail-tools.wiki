@@ -12,7 +12,7 @@ Possible drop reasons and their explanations
 
 * VP_DROP_NOWHERE_TO_GO
 
-* VP_DROP_FLOW_QUEUE_LIMIT_EXCEEDED
+##### VP_DROP_FLOW_QUEUE_LIMIT_EXCEEDED
 
 when more than 3 packets are received for a flow that is not yet established
 
